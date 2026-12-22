@@ -28,3 +28,23 @@ def show_tasks(tasks):
         else:
             status = "Pending"
         print(f"{task['id']} | {task['name']} | {status}")
+
+
+def complete_task(tasks, task_id):
+    """Mark a task as completed."""
+    for task in tasks:
+        if task["id"] == task_id:
+            task["completed"] = True
+            return True
+
+    return False
+
+
+def delete_task(tasks, task_id):
+    """Delete a task by its ID."""
+    for index, task in enumerate(tasks):
+        if task["id"] == task_id:
+            tasks.pop(index)
+            return True
+
+    return False

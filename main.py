@@ -1,4 +1,4 @@
-from tasks import add_task, show_tasks
+from tasks import add_task, show_tasks, complete_task, delete_task
 
 
 def show_menu():
@@ -21,7 +21,7 @@ def main():
             print("Goodbye!")
             break
         elif choice == "1":
-            new_task_name  = input("Enter new task name: ").strip()
+            new_task_name = input("Enter new task name: ").strip()
             if not new_task_name:
                 print("Task name cannot be empty.\n")
                 continue
@@ -30,9 +30,27 @@ def main():
         elif choice == "2":
             show_tasks(tasks)
         elif choice == "3":
-            print("You chose to complete tasks")
+            try:
+                task_id = int(input("Enter task ID: "))
+                result = complete_task(tasks, task_id)
+                if result:
+                    print("Task completed successfully.")
+                else:
+                    print("Task not found.\n")
+            except ValueError:
+                print("Invalid task ID.\n")
+                continue
         elif choice == "4":
-            print("You chose to delete tasks")
+            try:
+                task_id = int(input("Enter task ID: "))
+                result = delete_task(tasks, task_id)
+                if result:
+                    print("Task deleted successfully.")
+                else:
+                    print("Task not found.\n")
+            except ValueError:
+                print("Invalid task ID.\n")
+                continue
         else:
             print("Invalid option.\n")
 
