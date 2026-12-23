@@ -1,4 +1,5 @@
 from tasks import add_task, show_tasks, complete_task, delete_task
+from storage import load_tasks, save_tasks
 
 
 def show_menu():
@@ -13,7 +14,12 @@ def show_menu():
 
 def main():
     """Run the main program loop."""
-    tasks = []
+    try:
+        tasks = load_tasks()
+    except ValueError as err:
+        print(f"Error: {err}")
+        return
+
     while True:
         show_menu()
         choice = input("\nChoose an option:")
@@ -26,6 +32,7 @@ def main():
                 print("Task name cannot be empty.\n")
                 continue
             add_task(tasks, new_task_name)
+            save_tasks(tasks)
             print("Task added successfully.")
         elif choice == "2":
             show_tasks(tasks)
@@ -34,6 +41,7 @@ def main():
                 task_id = int(input("Enter task ID: "))
                 result = complete_task(tasks, task_id)
                 if result:
+                    save_tasks(tasks)
                     print("Task completed successfully.")
                 else:
                     print("Task not found.\n")
@@ -45,6 +53,7 @@ def main():
                 task_id = int(input("Enter task ID: "))
                 result = delete_task(tasks, task_id)
                 if result:
+                    save_tasks(tasks)
                     print("Task deleted successfully.")
                 else:
                     print("Task not found.\n")
